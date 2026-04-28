@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Moha Derouich | BTS SIO SLAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-color: #64ffda; /* Cyan/Teal for tech feel */
+            --bg-color: #0a192f;      /* Deep Navy Blue */
+            --bg-light: #112240;      /* Lighter Navy for cards */
+            --text-main: #ccd6f6;     /* Light Grey text */
+            --text-secondary: #8892b0; /* Muted text */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(10, 25, 47, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Menu Button */
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 200px;
+            height: 1px;
+            background-color: var(--text-secondary);
+            margin-left: 20px;
+            opacity: 0.5;
+        }
+
+        h2 span {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* --- ACCUEIL --- */
+        #accueil {
+            align-items: flex-start;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: block; /* Reset flex for this specific h2 */
+        }
+        
+        .hero-content h2::after { display: none; } /* Remove line */
+
+        .hero-content p {
+            max-width: 600px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+        }
+
+        /* --- PARCOURS --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .timeline-place {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- PROJETS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background-color: var(--bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .folder-icon {
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .project-links a {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .project-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        /* --- MISSIONS --- */
+        .mission-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .mission-card {
+            flex: 1 1 300px;
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+        
+        .mission-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* --- VEILLE TECHNOLOGIQUE --- */
+        .veille-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #233554;
+            display: flex;
+            align-items: center;
+        }
+
+        .veille-list i {
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /* --- COMPETENCES --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 100vh;
+                top: 0;
+                background-color: var(--bg-light);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+
+            .burger {
+                display: block;
+                z-index: 2000;
+            }
+
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h2 { font-size: 1.8rem; }
+            
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">MD.</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#missions">Missions</a></li>
+            <li><a href="#veille">Veille</a></li>
+            <li><a href="#competences">Compétences</a></li>
+        </ul>
+        <div class="burger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- ACCUEIL -->
+    <section id="accueil">
+        <div class="hero-content">
+            <p style="color: var(--primary-color);">Bonjour, je m'appelle</p>
+            <h1>Moha Derouich.</h1>
+            <h2>Je construis des choses pour le web.</h2>
+            <p>
+                Je suis actuellement étudiant en première année de <strong>BTS SIO (Option SLAM)</strong> à l'école Ingetis Paris. 
+                Passionné par le développement logiciel et les solutions informatiques, je cherche à créer des applications performantes et intuitives.
+            </p>
+            <a href="#projets" class="btn">Voir mes projets</a>
+        </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours">
+        <h2><span>01.</span> Mon Parcours</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2025 - 2027</div>
+                <h3 class="timeline-title">BTS SIO - Option SLAM</h3>
+                <p class="timeline-place">École Ingetis, Paris</p>
+                <p style="margin-top: 10px; color: var(--text-secondary);">
+                    Formation axée sur le développement d'applications, la programmation (Java, PHP, C#), les bases de données et la gestion de projet agile.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2024 - 2025</div>
+                <h3 class="timeline-title">Baccalauréat Scientifique (Sciences Physiques)</h3>
+                <p class="timeline-place">Lycée [Nom de votre lycée]</p>
+                <p style="margin-top: 10px; color: var(--text-secondary);">
+                    Obtention du Bac avec une spécialité en sciences physiques et mathématiques, développant mon esprit logique et analytique.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets">
+        <h2><span>02.</span> Projets</h2>
+        <div class="projects-grid">
+            
+            <!-- PROJET 1 (Exemple à modifier) -->
+            <div class="project-card">
+                <div class="project-top">
+                    <i class="far fa-folder folder-icon"></i>
+                    <div class="project-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">Nom du Projet 1</h3>
+                <p class="project-desc">
+                    Une brève description de ce que fait ce projet. Par exemple : "Une application web de gestion de tâches développée en PHP et MySQL."
+                </p>
+                <div class="project-tech">
+                    <span>PHP</span>
+                    <span>MySQL</span>
+                    <span>HTML/CSS</span>
+                </div>
+            </div>
+
+            <!-- PROJET 2 (Exemple à modifier) -->
+            <div class="project-card">
+                <div class="project-top">
+                    <i class="far fa-folder folder-icon"></i>
+                    <div class="project-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">Nom du Projet 2</h3>
+                <p class="project-desc">
+                    Description du deuxième projet. Par exemple : "Un script Python pour automatiser le téléchargement de fichiers."
+                </p>
+                <div class="project-tech">
+                    <span>Python</span>
+                    <span>Selenium</span>
+                </div>
+            </div>
+
+            <!-- PROJET 3 (Placeholder) -->
+            <div class="project-card">
+                <div class="project-top">
+                    <i class="far fa-folder folder-icon"></i>
+                    <div class="project-links">
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <h3 class="project-title">Projet à venir...</h3>
+                <p class="project-desc">
+                    Je travaille actuellement sur ce projet dans le cadre de mes cours. Il s'agira d'une application mobile.
+                </p>
+                <div class="project-tech">
+                    <span>React Native</span>
+                    <span>Node.js</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MISSIONS -->
+    <section id="missions">
+        <h2><span>03.</span> Missions & TP</h2>
+        <p style="margin-bottom: 30px; color: var(--text-secondary);">
+            Voici un aperçu des missions techniques réalisées dans le cadre de mon BTS (exemples à personnaliser).
+        </p>
+        <div class="mission-container">
+            <div class="mission-card">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">Gestion de Base de Données</h3>
+                <p style="color: var(--text-secondary);">
+                    Conception et modélisation d'une base de données relationnelle pour un client fictif. Normalisation, requêtes SQL complexes.
+                </p>
+            </div>
+            <div class="mission-card">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">Développement Web</h3>
+                <p style="color: var(--text-secondary);">
+                    Création d'un site vitrine responsive avec intégration d'un formulaire de contact sécurisé.
+                </p>
+            </div>
+            <div class="mission-card">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">Réseaux & Infra</h3>
+                <p style="color: var(--text-secondary);">
+                    Configuration d'un serveur Linux (Apache, MySQL) et sécurisation des accès SSH.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VEILLE TECHNOLOGIQUE -->
+    <section id="veille">
+        <h2><span>04.</span> Veille Technologique</h2>
+        <ul class="veille-list">
+            <li>
+                <i class="fas fa-newspaper"></i>
+                <div>
+                    <strong>Intelligence Artificielle dans le Code :</strong>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">L'impact de GitHub Copilot sur la productivité des développeurs juniors.</p>
+                </div>
+            </li>
+            <li>
+                <i class="fas fa-newspaper"></i>
+                <div>
+                    <strong>Cybersécurité :</strong>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Les nouvelles failles Zero-Day découvertes ce mois-ci et comment s'en protéger.</p>
+                </div>
+            </li>
+            <li>
+                <i class="fas fa-newspaper"></i>
+                <div>
+                    <strong>Frameworks Web :</strong>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Comparatif entre React et Vue.js pour les projets de 2025.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section id="competences">
+        <h2><span>05.</span> Compétences</h2>
+        <div class="skills-container">
+            <!-- Modifiez ou ajoutez des compétences ici -->
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">PHP / Symfony</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C# / .NET</span>
+            <span class="skill-tag">SQL / MySQL</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Anglais Technique</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>Conçu et développé par Moha Derouich &copy; 2025</p>
+        <div style="margin-top: 10px; font-size: 1.2rem;">
+            <a href="#" style="margin: 0 10px;"><i class="fab fa-github"></i></a>
+            <a href="#" style="margin: 0 10px;"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="margin: 0 10px;"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT POUR LE MENU MOBILE -->
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        const navLinks = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            // Toggle Nav
+            nav.classList.toggle('nav-active');
+
+            // Animation Burger
+            burger.classList.toggle('toggle');
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+            });
+        });
+    </script>
+</body>
+</html>
